@@ -14,6 +14,7 @@
 
 body {
   margin: 0;
+  container-type: inline-size;
 }
 
 .page {
@@ -72,7 +73,40 @@ p {
 }
 
 .intro {
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(2.75rem, 7vw, 5.25rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.ascii-background {
+  --ascii-font: "Roboto Mono", "Courier New", monospace;
+  --ascii-above: clamp(0.6rem, 1.5vw, 1.2rem);
+  --ascii-below: clamp(2.1rem, 4.8vw, 4.2rem);
+  --ascii-spotlight: radial-gradient(ellipse 81% 71% at 70% 40%, #000 18%, transparent 92%);
+  position: absolute;
+  inset-block-start: calc(0px - var(--ascii-above));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  width: calc(0.7 * min(100% + 22rem, 100cqw - 2rem) + 30cqw);
+  height: calc(100% + var(--ascii-above) + var(--ascii-below));
+  pointer-events: none;
+  opacity: 0.72;
+  mask-image:
+    linear-gradient(to right, transparent, #0002 18%, #0009 40%, #000 64%, #0009 81%, #0002 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 23%, #000 58%, #0007 82%, transparent),
+    var(--ascii-spotlight);
+  mask-composite: intersect;
+}
+
+.ascii-still {
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+  padding-top: calc(var(--ascii-above) + 0.5rem);
+  color: var(--accent);
+  text-align: right;
+  font: 12px / 14px var(--ascii-font);
 }
 
 .dates,
@@ -140,6 +174,11 @@ h3 {
 }
 
 @media (max-width: 36rem) {
+  .ascii-background {
+    --ascii-spotlight: radial-gradient(ellipse 76% 55% at 83% 20%, #000 20%, transparent 92%);
+    opacity: 0.48;
+  }
+
   .timeline li {
     grid-template-columns: 1fr;
   }
